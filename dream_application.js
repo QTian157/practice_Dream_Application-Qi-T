@@ -32,16 +32,16 @@
 // Stringing Characters Together
 // 1. get Days Past Ovulation
 let ovulationDay = "2025-10-01";
-let today = "2025-10-10"; 
+let today = new Date().toISOString().slice(0, 10); // automatically use today's date
 // 2. basic function to get the different days between two date
-let dpo = daysLength(ovulationDay, today);
-
 // 2.1 helper to calculate the days in between
 function daysLength(start, end){
     const pL = new Date(end) - new Date(start);
     return Math.floor(pL /(1000 * 60 * 60 * 24));
 }
+let dpo = daysLength(ovulationDay, today);
 console.log("DPO: " + dpo);
+
 // 2.2 helper to get the next cycle dayte
 function addDays(startDate, cycle){
     const d = new Date(startDate);
@@ -64,27 +64,39 @@ let periodData =[
 //===============================
 // using array method
 //===============================
-// 4. get period cycle length (using Array)
-// .map()
+// 4. get period cycle length 
+// Using Arrays: .map() 
 let periodlenghth = periodData.map(period => daysLength(period.start, period.end));
+console.log("Period length list:", periodlenghth);
 
 // 5. Period Prediction 
 // 5.1 calculate the days in between two period -> store in an array
-// .slice()
+// Using Arrays: .slice() + .map()
 let cycle = periodData.slice(0, -1).map(
     (p, i) => daysLength(p.start, periodData[i + 1].start)
 );
-console.log(cycle);
+console.log("Cycle days: ", cycle);
+
 // 5.2 predict next period with average period cycle
 // .reduce()
 let aveCycle = Math.round(cycle.reduce((sum, c) => sum + c, 0) / cycle.length);
-console.log(aveCycle);
+console.log("aveCycle days: ",aveCycle);
+
+// 5.3 find the record on target month
+// Using Arrays: .filter()
+const targetMonth = "2025-03";
+const periodsInMonth = periodData.filter(p => p.start.startsWith(targetMonth));
+console.log("Periods in month:", periodsInMonth);
+
 // ==============================
-// Stringing Characters Together
+// Stringing Characters Together - summary result
 // ==============================
 let lastPeriod = periodData[periodData.length - 1].start;
 let nextPeridPredition = addDays(lastPeriod, aveCycle);
 let lateDays = daysLength(nextPeridPredition, today);
+let summaryResult = `Next period predition: ${nextPeridPredition}. Late period days are ${Math.max(0, lateDays)}`;
+console.log("Summary record for the coming month is: ", summaryResult);
+
 // 5.3 final results
 let final = `Next period was due on: ${nextPeridPredition}.`
 console.log("Final:" + final);
@@ -119,7 +131,6 @@ if (lateDays > 2) {
 } else {
   console.log("Everything seems okay.");
 }
-
 
 // Keep in mind that you may use multiple skills on one line of code–just make sure you explain each skill in the comment.
 
