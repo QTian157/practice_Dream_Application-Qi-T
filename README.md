@@ -10,6 +10,7 @@ The goal is to provide reminders and predictions based on the user's input data.
 This file (`dream_application.js`) shows how I would use the JavaScript concepts learned in Unit 0 to build part of my app logic.
 
 | Module | Skill Demonstrated | Description |
+|:-------|:------------------|:-------------|
 | **Values, Data Types, and Operations** | Working with numbers, strings, and date differences | Used math to calculate DPO and cycle days |
 | **Stringing Characters Together** | Combining strings and variables | Built messages like `"You are on DPO ${dpo). Please test in the morning.` |
 | **Control Structures and Logic** | `if / else` and nested conditions | Decided when to send reminders based on DPO and late days |
