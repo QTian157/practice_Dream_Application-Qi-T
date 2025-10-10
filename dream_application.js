@@ -28,11 +28,12 @@
 // ================================================================================
 
 
-// Values, Data Types, and Operations
-// Stringing Characters Together
+// Skill: Values, Data Types, and Operations
 // 1. get Days Past Ovulation
 let ovulationDay = "2025-10-01";
 let today = new Date().toISOString().slice(0, 10); // automatically use today's date
+
+// Skill: Functions + Operations
 // 2. basic function to get the different days between two date
 // 2.1 helper to calculate the days in between
 function daysLength(start, end){
@@ -51,7 +52,7 @@ function addDays(startDate, cycle){
 let test = addDays("2025-10-01", 30);
 console.log("test addDays: " + test);
 // ==============================
-// (creating and using objects + building arrays)
+// Skill: creating and using objects + building arrays
 //===============================
 // 3. get period data 
 let periodData =[
@@ -65,40 +66,40 @@ let periodData =[
 // using array method
 //===============================
 // 4. get period cycle length 
-// Using Arrays: .map() 
-let periodlenghth = periodData.map(period => daysLength(period.start, period.end));
-console.log("Period length list:", periodlenghth);
+// Skill: Using Arrays: .map() 
+let periodLenghth = periodData.map(period => daysLength(period.start, period.end));
+console.log("Period length list:", periodLenghth);
 
 // 5. Period Prediction 
 // 5.1 calculate the days in between two period -> store in an array
-// Using Arrays: .slice() + .map()
+// Skill: Using Arrays: .slice() + .map()
 let cycle = periodData.slice(0, -1).map(
     (p, i) => daysLength(p.start, periodData[i + 1].start)
 );
 console.log("Cycle days: ", cycle);
 
 // 5.2 predict next period with average period cycle
-// .reduce()
+// Skill: Using Arrays: .reduce()
 let aveCycle = Math.round(cycle.reduce((sum, c) => sum + c, 0) / cycle.length);
 console.log("aveCycle days: ",aveCycle);
 
 // 5.3 find the record on target month
-// Using Arrays: .filter()
+// Skill: Using Arrays: .filter()
 const targetMonth = "2025-03";
 const periodsInMonth = periodData.filter(p => p.start.startsWith(targetMonth));
 console.log("Periods in month:", periodsInMonth);
 
 // ==============================
-// Stringing Characters Together - summary result
+// Skill: Stringing Characters Together - summary result
 // ==============================
 let lastPeriod = periodData[periodData.length - 1].start;
-let nextPeridPredition = addDays(lastPeriod, aveCycle);
-let lateDays = daysLength(nextPeridPredition, today);
-let summaryResult = `Next period predition: ${nextPeridPredition}. Late period days are ${Math.max(0, lateDays)}`;
+let nextPeriodPrediction = addDays(lastPeriod, aveCycle);
+let lateDays = Math.max(0, daysLength(nextPeriodPrediction, today));
+let summaryResult = `Next period predition: ${nextPeriodPrediction}. Late period days are ${Math.max(0, lateDays)}`;
 console.log("Summary record for the coming month is: ", summaryResult);
 
 // 5.3 final results
-let final = `Next period was due on: ${nextPeridPredition}.`
+let final = `Next period was due on: ${nextPeriodPrediction}.`
 console.log("Final:" + final);
 
 // 6. get preganent test
@@ -111,21 +112,21 @@ let testResult = {
     note: "faint line seen"
 }
 //===============================
-// Control Structures and Logic
+// Skill: Control Structures and Logic (nest loop: if/ else)
 //===============================
 if (dpo >= 10 && dpo <= 14) {
-    console.log(" Time to take an ovolating test in the morning");
+    console.log("Time to take an ovulation test in the morning");
 } else {
-    console.log ("Keep tracking the date and symptem");
+    console.log ("Keep tracking the date and symptom.");
 }
 if (lateDays > 2) {
     if (lateDays < 7) {
         console.log("Your period is late. Please take a pregnancy test!");
     } else {
         if (testResult.result === "positive") {
-            console.log("congratulations, you are preganet.");
+            console.log("congratulations, you are pregnant.");
         } else {
-            console.log("Your period is supper late, please see the doctor or try preganancy test again.");
+            console.log("Your period is super late. Please see a doctor or try a pregnancy test again.");
         }
     }
 } else {
